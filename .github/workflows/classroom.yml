@@ -17,135 +17,135 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Case 01 - radiasi tinggi
+      - name: Case 01 - contoh resmi
         id: case-01
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 01 - radiasi tinggi
+          test-name: Case 01 - contoh resmi
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "2 371 6 10"
-          expected-output: "TOLAK"
+          input: "5 7 2 9 9 4"
+          expected-output: "SUM 31 AVG 6.20 MAX 9 IDX 2"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 02 - suhu karantina
+      - name: Case 02 - satu elemen
         id: case-02
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 02 - suhu karantina
+          test-name: Case 02 - satu elemen
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "2 390 1 10"
-          expected-output: "KARANTINA"
+          input: "1 5"
+          expected-output: "SUM 5 AVG 5.00 MAX 5 IDX 0"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 03 - izin satu jam terlalu pagi
+      - name: Case 03 - semua negatif
         id: case-03
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 03 - izin satu jam terlalu pagi
+          test-name: Case 03 - semua negatif
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "1 370 0 5"
-          expected-output: "TOLAK"
+          input: "4 -1 -2 -3 -4"
+          expected-output: "SUM -10 AVG -2.50 MAX -1 IDX 0"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 04 - izin satu normal
+      - name: Case 04 - semua nol
         id: case-04
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 04 - izin satu normal
+          test-name: Case 04 - semua nol
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "1 371 2 10"
-          expected-output: "MASUK"
+          input: "5 0 0 0 0 0"
+          expected-output: "SUM 0 AVG 0.00 MAX 0 IDX 0"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 05 - izin dua lolos batas bawah jam
+      - name: Case 05 - rata rata pecahan
         id: case-05
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 05 - izin dua lolos batas bawah jam
+          test-name: Case 05 - rata rata pecahan
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "2 371 2 8"
-          expected-output: "MASUK"
+          input: "6 1 2 3 4 5 6"
+          expected-output: "SUM 21 AVG 3.50 MAX 6 IDX 5"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 06 - izin dua lolos batas atas jam
+      - name: Case 06 - maksimum berulang
         id: case-06
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 06 - izin dua lolos batas atas jam
+          test-name: Case 06 - maksimum berulang
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "2 371 1 18"
-          expected-output: "MASUK"
+          input: "6 6 5 6 4 6 3"
+          expected-output: "SUM 30 AVG 5.00 MAX 6 IDX 0"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 07 - izin dua pemeriksaan karena radiasi
+      - name: Case 07 - maksimum di awal
         id: case-07
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 07 - izin dua pemeriksaan karena radiasi
+          test-name: Case 07 - maksimum di awal
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "2 371 3 10"
-          expected-output: "PEMERIKSAAN"
+          input: "3 100 50 75"
+          expected-output: "SUM 225 AVG 75.00 MAX 100 IDX 0"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 08 - izin dua pemeriksaan karena jam
+      - name: Case 08 - rata rata pembulatan
         id: case-08
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 08 - izin dua pemeriksaan karena jam
+          test-name: Case 08 - rata rata pembulatan
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "2 371 1 7"
-          expected-output: "PEMERIKSAAN"
+          input: "7 8 -2 8 -2 8 -2 8"
+          expected-output: "SUM 26 AVG 3.71 MAX 8 IDX 0"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 09 - izin tiga lolos
+      - name: Case 09 - campuran kecil
         id: case-09
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 09 - izin tiga lolos
+          test-name: Case 09 - campuran kecil
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "3 379 0 12"
-          expected-output: "MASUK"
+          input: "5 2 2 2 3 3"
+          expected-output: "SUM 12 AVG 2.40 MAX 3 IDX 3"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
-      - name: Case 10 - izin tiga gagal
+      - name: Case 10 - maksimum di akhir
         id: case-10
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: Case 10 - izin tiga gagal
+          test-name: Case 10 - maksimum di akhir
           setup-command: gcc -std=c11 -O2 -Wall -Wextra -o soal1 soal1.c
           command: ./soal1
-          input: "3 380 0 12"
-          expected-output: "TOLAK"
+          input: "4 1 2 3 10"
+          expected-output: "SUM 16 AVG 4.00 MAX 10 IDX 3"
           comparison-method: exact
           timeout: 2
-          max-score: 5
+          max-score: 10
 
       - name: Autograding Reporter
         uses: classroom-resources/autograding-grading-reporter@v1
